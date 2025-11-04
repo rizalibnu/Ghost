@@ -23,7 +23,7 @@ module.exports = class ActivityPubServiceWrapper {
             return;
         }
 
-        const siteUrl = new URL(urlUtils.getSiteUrl());
+        const siteUrl = new URL(process.env.SERVER_SITE_URL ?? urlUtils.getSiteUrl());
 
         ActivityPubServiceWrapper.instance = new ActivityPubService(
             knex,
