@@ -21,4 +21,7 @@
     @disabled={{@disabled}}
     @selectedItemComponent={{@selectedItemComponent}}
     @class={{@class}}
-/>
+    as |option|
+        >
+    {{option.name}} ({{option.slug}})
+</GhTokenInput>
