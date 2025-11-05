@@ -115,10 +115,10 @@ export default class GhTagsTokenInput extends Component {
 
     @action
     showCreateWhen(term) {
-        const availableTagNames = this._searchedTags.map(tag => tag.name.toLowerCase());
-        availableTagNames.push(...this.args.selected.map(tag => tag.name.toLowerCase()));
+        const availableTagNames = this._searchedTags;
+        availableTagNames.push(...this.args.selected);
 
-        const foundMatchingTagName = availableTagNames.includes(term.toLowerCase());
+        const foundMatchingTagName = availableTagNames.find(tag => tag.name.toLowerCase() === term.toLowerCase());
         return !foundMatchingTagName;
     }
 
@@ -158,7 +158,8 @@ export default class GhTagsTokenInput extends Component {
         // create new tag if no match
         if (!tagToAdd) {
             tagToAdd = this.store.createRecord('tag', {
-                name: tagNameAttr
+                name: tagNameAttr,
+                slug: tagNameAttr.toLowerCase()
             });
 
             // set to public/internal based on the tag name

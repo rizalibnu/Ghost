@@ -44,7 +44,7 @@ module.exports = {
                     console.log(`Asset-Delivery: ${key} = ${value}`);
                 }
 
-                this.packageConfig[`activitypubRemoteConfigUrl`] = '/.ghost/activitypub/stable/client-config';
+                this.packageConfig[`activitypubRemoteConfigUrl`] = `${process.env.SERVER_SITE_URL}/.ghost/activitypub/stable/client-config`;
             }
 
             return this.packageConfig;
