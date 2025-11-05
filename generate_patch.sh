@@ -12,7 +12,7 @@ git diff "$LATEST_TAG"...HEAD \
   -- \
   'ghost/core/**/*' \
   ':!generate_patch.sh' \
-  | sed -e 's/ghost\/core/current\/core/g' \
+  | sed -e 's/ghost\/core/current/g' \
   > "$PATCH_FILE"
 
 echo "✅ Patch generated: $PATCH_FILE"
